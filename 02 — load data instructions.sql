@@ -1,0 +1,25 @@
+-- Bar Operations Dashboard — 02 load data
+-- Run 01_schema.sql first. Then load the 5 CSVs in data/full-load-ready/
+-- (those are the same files as data/full/, with the # SYNTHETIC comment
+-- line removed so DBeaver / MySQL sees the header on line 1).
+--
+-- EASIEST WAY (DBeaver, no code to edit):
+--   1. In DBeaver, right-click the table name > Import Data > CSV
+--   2. Pick the matching file from data/full-load-ready/
+--   3. Keep "Header row" checked, comma separator, then Finish
+--   4. Repeat for all 5 tables, in this order:
+--        employees -> menu_items -> shifts -> transactions -> transaction_items
+--      (order matters: transactions references shifts/employees,
+--       transaction_items references transactions/menu_items)
+--
+-- ALTERNATIVE (SQL only — replace C:/... with your real folder path,
+-- and use forward slashes. Requires local_infile=ON in MySQL):
+--   LOAD DATA LOCAL INFILE 'C:/Users/viky/Downloads/bar-operations-dashboard/data/full-load-ready/employees.csv'
+--   INTO TABLE employees FIELDS TERMINATED BY ',' IGNORE 1 LINES;
+--   -- repeat for menu_items, shifts, transactions, transaction_items
+--   -- with the matching column list for transactions / transaction_items.
+--
+-- After loading, run 03_cleaning_checks.sql and check the counts match:
+--   employees 6, menu_items 19, shifts 540,
+--   transactions 22,775 rows (22,551 real + 112 duplicates + 112 refunds),
+--   transaction_items 56,826 rows.
